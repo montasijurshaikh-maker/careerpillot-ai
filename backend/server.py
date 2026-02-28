@@ -588,36 +588,52 @@ async def get_interview_results(
 
 @api_router.get("/readiness")
 async def get_job_readiness(current_user: dict = Depends(get_current_user)):
-    readiness = await db.job_readiness.find_one({"user_id": current_user['user_id']}, {"_id": 0})
-    if not readiness:
+    readiness_doc = await db.job_readiness.find_one({"user_id": current_user['user_id']}, {"_id": 0})
+    
+    if not readiness_doc:
         # Calculate initial readiness
         resume_strength = 0
-        latest_analysis = await db.resume_analyses.find_one({"user_id": current_user['user_id']}, {"_id": 0}, sort=[("created_at", -1)])
+        latest_analysis = await db.resume_analyses.find_one(
+            {"user_id": current_user['user_id']}, 
+            {"_id": 0, "ats_score": 1}, 
+            sort=[("created_at", -1)]
+        )
         if latest_analysis:
-            resume_strength = latest_analysis['ats_score']
+            resume_strength = latest_analysis.get('ats_score', 0)
         
         interview_performance = 0
-        latest_interview = await db.interview_sessions.find_one({"user_id": current_user['user_id'], "overall_score": {"$ne": None}}, {"_id": 0}, sort=[("created_at", -1)])
+        latest_interview = await db.interview_sessions.find_one(
+            {"user_id": current_user['user_id'], "overall_score": {"$ne": None}}, 
+            {"_id": 0, "overall_score": 1}, 
+            sort=[("created_at", -1)]
+        )
         if latest_interview and latest_interview.get('overall_score'):
             interview_performance = latest_interview['overall_score']
         
-        skills_match = 50 if await db.roadmaps.find_one({"user_id": current_user['user_id']}) else 0
+        # Check if user has any roadmaps
+        has_roadmap = await db.roadmaps.find_one({"user_id": current_user['user_id']}, {"_id": 1})
+        skills_match = 50 if has_roadmap else 0
         
         overall = (resume_strength + interview_performance + skills_match) // 3
         
-        readiness = {
-            "user_id": current_user['user_id'],
-            "overall_score": overall,
-            "resume_strength": resume_strength,
-            "skills_match": skills_match,
-            "interview_performance": interview_performance,
-            "experience_level": 50,
-            "updated_at": datetime.now(timezone.utc).isoformat()
-        }
+        # Create readiness object using Pydantic model for proper serialization
+        readiness = JobReadiness(
+            user_id=current_user['user_id'],
+            overall_score=overall,
+            resume_strength=resume_strength,
+            skills_match=skills_match,
+            interview_performance=interview_performance,
+            experience_level=50
+        )
         
-        await db.job_readiness.insert_one(readiness)
+        # Insert as dict
+        await db.job_readiness.insert_one(readiness.model_dump())
+        
+        # Return the Pydantic model dict (ensures JSON serialization)
+        return readiness.model_dump()
     
-    return readiness
+    # Return existing readiness data
+    return readiness_doc
 
 app.include_router(api_router)
 
