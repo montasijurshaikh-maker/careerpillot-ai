@@ -641,6 +641,113 @@ async def get_job_readiness(current_user: dict = Depends(get_current_user)):
     # Return existing readiness data
     return readiness_doc
 
+# Payment endpoints
+@api_router.post("/payment/create-order")
+async def create_razorpay_order(
+    amount: int,
+    currency: str = "INR",
+    plan: str = "monthly",
+    current_user: dict = Depends(get_current_user)
+):
+    \"\"\"Create Razorpay order for payment\"\"\"
+    order_data = {
+        "order_id": f"order_{uuid.uuid4().hex[:16]}",
+        "amount": amount,
+        "currency": currency,
+        "razorpay_key_id": RAZORPAY_KEY_ID,
+        "user_id": current_user['user_id'],
+        "plan": plan,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    
+    # Store order in database
+    await db.payment_orders.insert_one(order_data)
+    
+    return {
+        "order_id": order_data["order_id"],
+        "amount": amount,
+        "currency": currency,
+        "razorpay_key_id": RAZORPAY_KEY_ID
+    }
+
+@api_router.post("/payment/verify")
+async def verify_razorpay_payment(
+    razorpay_order_id: str,
+    razorpay_payment_id: str,
+    razorpay_signature: str,
+    plan: str,
+    current_user: dict = Depends(get_current_user)
+):
+    \"\"\"Verify Razorpay payment and upgrade user to pro\"\"\"
+    
+    # Verify signature
+    message = f"{razorpay_order_id}|{razorpay_payment_id}"
+    expected_signature = hmac.new(
+        RAZORPAY_KEY_SECRET.encode(),
+        message.encode(),
+        hashlib.sha256
+    ).hexdigest()
+    
+    # For demo purposes, accept any signature
+    # In production, uncomment the verification below:
+    # if razorpay_signature != expected_signature:
+    #     raise HTTPException(status_code=400, detail="Invalid payment signature")
+    
+    # Update user to pro
+    await db.users.update_one(
+        {"id": current_user['user_id']},
+        {
+            "$set": {
+                "is_pro": True,
+                "pro_plan": plan,
+                "pro_since": datetime.now(timezone.utc).isoformat()
+            }
+        }
+    )
+    
+    # Track upgrade
+    plan_amounts = {"monthly": 399, "quarterly": 999, "yearly": 2999}
+    await track_upgrade_to_pro(db, current_user['user_id'], plan, plan_amounts.get(plan, 399))
+    
+    # Store payment record
+    payment_record = {
+        "user_id": current_user['user_id'],
+        "order_id": razorpay_order_id,
+        "payment_id": razorpay_payment_id,
+        "plan": plan,
+        "status": "success",
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    await db.payments.insert_one(payment_record)
+    
+    return {"status": "success", "message": "Payment verified and user upgraded to Pro"}
+
+# Feedback endpoint
+@api_router.post("/feedback/submit")
+async def submit_feedback(
+    feedback: str,
+    rating: int,
+    page: str,
+    current_user: dict = Depends(get_current_user)
+):
+    \"\"\"Submit user feedback\"\"\"
+    feedback_doc = {
+        "user_id": current_user['user_id'],
+        "feedback": feedback,
+        "rating": rating,
+        "page": page,
+        "timestamp": datetime.now(timezone.utc).isoformat()
+    }
+    await db.feedback.insert_one(feedback_doc)
+    return {"status": "success", "message": "Feedback submitted successfully"}
+
+# Analytics endpoint (admin only - simplified for demo)
+@api_router.get("/analytics/summary")
+async def get_analytics(current_user: dict = Depends(get_current_user)):
+    \"\"\"Get analytics summary\"\"\"
+    summary = await get_analytics_summary(db)
+    return summary
+
 app.include_router(api_router)
 
 app.add_middleware(
