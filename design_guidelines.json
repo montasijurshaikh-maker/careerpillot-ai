@@ -1,0 +1,190 @@
+{
+  "brand_identity": {
+    "name": "CareerPilot AI",
+    "persona": "The Smart Older Sibling",
+    "voice": "Supportive, Honest, Direct, Encouraging",
+    "tone": "Optimistic but Grounded",
+    "metaphor": "A Compass / A Copilot",
+    "design_philosophy": "Radical Clarity. Mobile-First. High Contrast. Warmth over Tech."
+  },
+  "design_system": {
+    "theme_strategy": "light_mode_default_with_toggle",
+    "colors": {
+      "palette_name": "Emerging Market Optimism",
+      "description": "A high-contrast, trusted palette that blends professional stability with the vibrant energy of growth.",
+      "primitives": {
+        "primary": {
+          "DEFAULT": "hsl(222, 47%, 11%)",
+          "foreground": "hsl(210, 40%, 98%)",
+          "description": "Deep Navy. Use for text, primary headings, and strong borders. Represents authority and trust."
+        },
+        "secondary": {
+          "DEFAULT": "hsl(32, 95%, 44%)",
+          "foreground": "hsl(0, 0%, 100%)",
+          "description": "Mango/Deep Orange. Use for Primary CTAs and 'Action' items. Represents energy, ambition, and warmth."
+        },
+        "accent": {
+          "DEFAULT": "hsl(151, 55%, 41%)",
+          "foreground": "hsl(0, 0%, 100%)",
+          "description": "Emerald Green. Use for 'Success', 'High Score', 'Hired'. Represents growth."
+        },
+        "background": {
+          "DEFAULT": "hsl(30, 14%, 97%)",
+          "description": "Warm Paper. NOT pure white. Reduces eye strain and feels like a physical notebook."
+        },
+        "card": {
+          "DEFAULT": "hsl(0, 0%, 100%)",
+          "foreground": "hsl(222, 47%, 11%)",
+          "description": "Pure White. Used for content surfaces to create lift against the warm background."
+        },
+        "muted": {
+          "DEFAULT": "hsl(220, 14%, 94%)",
+          "foreground": "hsl(220, 10%, 40%)",
+          "description": "Soft Blue-Grey. Used for secondary backgrounds and disabled states."
+        }
+      },
+      "gradients": {
+        "hero_glow": "radial-gradient(circle at 50% 0%, rgba(255, 159, 28, 0.15) 0%, rgba(255, 255, 255, 0) 70%)",
+        "card_shimmer": "linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.5) 50%, transparent 75%)"
+      }
+    },
+    "typography": {
+      "font_family": {
+        "heading": "Outfit, sans-serif",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-5xl font-bold tracking-tight leading-none",
+        "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-medium",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed",
+        "caption": "text-sm font-medium tracking-wide uppercase text-muted-foreground"
+      },
+      "usage_rules": {
+        "headings": "Use 'Outfit' for all headings. Don't be afraid of bold weights (600/700).",
+        "body": "Use 'Inter' for all long-form text. Keep line-height loose (leading-relaxed) for readability on low-res screens."
+      }
+    },
+    "spacing": {
+      "base_unit": "4px",
+      "container_padding": "px-6 md:px-12 lg:px-24",
+      "section_gap": "gap-8 md:gap-16",
+      "touch_target": "min-h-[44px] min-w-[44px] (CRITICAL for mobile)"
+    },
+    "borders": {
+      "radius": {
+        "card": "rounded-xl",
+        "button": "rounded-full",
+        "input": "rounded-lg"
+      },
+      "width": "border md:border-2"
+    },
+    "shadows": {
+      "card": "shadow-[0_2px_8px_rgba(0,0,0,0.08)]",
+      "floating": "shadow-[0_8px_30px_rgba(0,0,0,0.12)]",
+      "inner": "shadow-inner"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-secondary text-white hover:bg-secondary/90 shadow-lg hover:shadow-xl transition-all active:scale-95 font-semibold px-8 py-3 rounded-full",
+      "secondary": "bg-white border-2 border-muted text-primary hover:border-secondary/50 hover:bg-muted/30 transition-all active:scale-95 font-medium px-8 py-3 rounded-full",
+      "ghost": "text-primary/70 hover:text-primary hover:bg-muted/50 transition-colors px-4 py-2 rounded-lg"
+    },
+    "cards": {
+      "default": "bg-white border border-border/40 shadow-card p-6 rounded-xl hover:shadow-lg transition-shadow duration-300",
+      "interactive": "group cursor-pointer bg-white border border-border/40 hover:border-secondary/50 shadow-card hover:shadow-floating p-6 rounded-xl transition-all duration-300",
+      "highlight": "bg-secondary/5 border border-secondary/20 p-6 rounded-xl"
+    },
+    "inputs": {
+      "default": "h-12 bg-white border-2 border-muted focus:border-secondary focus:ring-0 rounded-lg text-base px-4 placeholder:text-muted-foreground/60 transition-colors"
+    },
+    "navigation": {
+      "mobile_bottom_bar": "fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-border/40 h-16 flex items-center justify-around z-50",
+      "desktop_header": "sticky top-0 z-40 w-full backdrop-blur-xl bg-background/80 border-b border-border/40"
+    }
+  },
+  "visual_enhancers": {
+    "micro_interactions": {
+      "hover": "translate-y-[-2px]",
+      "tap": "active:scale-95",
+      "load": "animate-pulse"
+    },
+    "decorations": {
+      "pattern": "bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03]",
+      "blobs": "absolute -z-10 blur-3xl opacity-30 animate-pulse-slow"
+    }
+  },
+  "layout_strategies": {
+    "mobile_first": {
+      "stack_order": "Always stack vertically on mobile (flex-col). Use 'order-' classes to rearrange for desktop if needed.",
+      "touch_zones": "Ensure all interactive elements have plenty of whitespace around them."
+    },
+    "bento_grid": {
+      "dashboard": "grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6. Use col-span-2 for main charts, col-span-1 for summary stats."
+    }
+  },
+  "accessibility": {
+    "contrast_check": "Ensure Mango Orange text is only used on dark backgrounds, or use a darker shade for text on white.",
+    "focus_states": "ring-2 ring-secondary ring-offset-2",
+    "screen_readers": "All icon-only buttons MUST have aria-label."
+  },
+  "image_assets": {
+    "hero_marketing": {
+      "url": "https://images.unsplash.com/photo-1653669487221-252f32c53f2c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHw0fHxjYXJlZXIlMjBjb2FjaGluZyUyMG1lbnRvcmluZyUyMHNlc3Npb24lMjBkaXZlcnNlfGVufDB8fHx8MTc3MjI1ODM0OXww&ixlib=rb-4.1.0&q=85",
+      "alt": "Diverse group of young professionals in a mentoring session",
+      "usage": "Landing page hero section background or main visual"
+    },
+    "feature_resume": {
+      "url": "https://images.unsplash.com/photo-1676378388741-61acfa5ac03b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwyfHx5b3VuZyUyMGluZGlhbiUyMHByb2Zlc3Npb25hbCUyMHNtaWxpbmclMjBsYXB0b3B8ZW58MHx8fHwxNzcyMjU4MzU5fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Young professional analyzing data on laptop",
+      "usage": "Resume Analyzer feature section"
+    },
+    "feature_interview": {
+      "url": "https://images.unsplash.com/photo-1709202967828-e1a7823ccdf6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwxfHxhZnJpY2FuJTIwdW5pdmVyc2l0eSUyMHN0dWRlbnQlMjBiYWNrcGFjayUyMHNtaWxpbmd8ZW58MHx8fHwxNzcyMjU4MzYwfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Confident student ready for interview",
+      "usage": "Mock Interview feature section"
+    },
+    "community_social": {
+      "url": "https://images.unsplash.com/photo-1573497701240-345a300b8d36?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwzfHxjYXJlZXIlMjBjb2FjaGluZyUyMG1lbnRvcmluZyUyMHNlc3Npb24lMjBkaXZlcnNlfGVufDB8fHx8MTc3MjI1ODM0OXww&ixlib=rb-4.1.0&q=85",
+      "alt": "Group of diverse professionals talking",
+      "usage": "Community or About Us section"
+    }
+  },
+  "instructions_to_main_agent": [
+    "DO NOT use gradients for text. It's hard to read in sunlight.",
+    "DO NOT use pure black (#000000). Use the Deep Navy (#0F172A) instead.",
+    "ALWAYS use 'rounded-full' for primary action buttons to make them feel friendly.",
+    "ALWAYS add a 'Back' button on mobile views when navigating deep into a flow.",
+    "USE 'lucide-react' icons. Pick friendly shapes (e.g., 'Compass' instead of 'Map', 'Sparkles' for AI).",
+    "FORBIDDEN: Do not use the color Purple or Teal for CTAs.",
+    "FORBIDDEN: Do not use 'Space Grotesk' font.",
+    "ENSURE all inputs have `font-size: 16px` minimum to prevent iOS zoom on focus.",
+    "USE 'Sonner' for toasts.",
+    "IMPLEMENT 'Lenis' for smooth scrolling on the landing page if possible.",
+    "KEEP animations fast (0.2s - 0.3s). Don't make users wait."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮 for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use 'sonner' for toasts. Sonner component are located in /app/src/components/ui/sonner.tsx"
+  ]
+}
