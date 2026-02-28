@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { TrendingUp, FileText, Mic, Map, ArrowRight } from 'lucide-react';
+import { TrendingUp, FileText, Mic, Map, ArrowRight, Crown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 
