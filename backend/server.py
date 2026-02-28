@@ -138,9 +138,28 @@ def extract_text_from_pdf(file_bytes: bytes) -> str:
     try:
         pdf_reader = PyPDF2.PdfReader(io.BytesIO(file_bytes))
         text = ""
+        
         for page in pdf_reader.pages:
-            text += page.extract_text()
+            page_text = page.extract_text()
+            if page_text:
+                # Clean up text: remove excessive whitespace, normalize line breaks
+                page_text = re.sub(r'\s+', ' ', page_text)
+                page_text = page_text.strip()
+                text += page_text + "\n"
+        
+        # Additional cleaning
+        text = text.strip()
+        
+        # If text is too short or empty, provide helpful error
+        if len(text) < 50:
+            raise HTTPException(
+                status_code=400, 
+                detail="Unable to extract sufficient text from PDF. Please ensure your resume is not an image-based PDF or is password-protected."
+            )
+        
         return text
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Error reading PDF: {str(e)}")
 
