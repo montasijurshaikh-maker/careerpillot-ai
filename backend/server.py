@@ -17,6 +17,8 @@ import PyPDF2
 import io
 import json
 import re
+import hmac
+import hashlib
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env', override=False)
@@ -30,6 +32,10 @@ api_router = APIRouter(prefix="/api")
 
 JWT_SECRET = os.getenv('JWT_SECRET', 'fallback_secret')
 EMERGENT_KEY = os.getenv('EMERGENT_LLM_KEY')
+RAZORPAY_KEY_ID = os.getenv('RAZORPAY_KEY_ID', 'rzp_test_demo_key')
+RAZORPAY_KEY_SECRET = os.getenv('RAZORPAY_KEY_SECRET', 'demo_secret')
+
+from analytics import track_user_signup, track_feature_usage, track_upgrade_to_pro, get_analytics_summary
 
 # Models
 class UserCreate(BaseModel):
