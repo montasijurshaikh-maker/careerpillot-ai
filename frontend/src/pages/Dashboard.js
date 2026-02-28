@@ -92,6 +92,32 @@ const Dashboard = () => {
         <p className="text-primary/70">Track your progress and continue your journey to getting hired.</p>
       </div>
 
+      {/* Pro Upgrade Banner (if not pro) */}
+      {dashboard && !dashboard.readiness.is_pro && (
+        <Link
+          to="/upgrade"
+          data-testid="upgrade-banner"
+          className="block bg-gradient-to-r from-secondary/10 to-accent/10 border-2 border-secondary/30 rounded-xl p-6 hover:shadow-lg transition-all"
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
+                <Crown className="text-white" size={24} />
+              </div>
+              <div>
+                <h3 className="font-outfit font-semibold text-xl text-primary mb-1">
+                  Upgrade to Pro
+                </h3>
+                <p className="text-primary/70">
+                  Unlock unlimited access to all features. Starting at just ₹399/month
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="text-secondary" size={24} />
+          </div>
+        </Link>
+      )}
+
       {/* Job Readiness Score */}
       <div className="bg-white border border-border/40 rounded-xl shadow-card p-6 md:p-8" data-testid="job-readiness-card">
         <div className="flex items-center justify-between mb-6">
