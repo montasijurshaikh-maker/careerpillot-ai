@@ -323,6 +323,9 @@ async def register(user_data: UserCreate):
     
     await db.users.insert_one(doc)
     
+    # Track signup
+    await track_user_signup(db, user.id, user.country, user.email)
+    
     token = create_token(user.id, user.email)
     return {"token": token, "user": user.model_dump()}
 
