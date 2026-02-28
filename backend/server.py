@@ -404,6 +404,12 @@ async def analyze_resume(
     
     await db.resume_analyses.insert_one(analysis.model_dump())
     
+    # Track feature usage
+    await track_feature_usage(db, current_user['user_id'], "resume_analysis", {
+        "ats_score": ai_result['ats_score'],
+        "filename": file.filename
+    })
+    
     # Update job readiness
     resume_strength = ai_result['ats_score']
     await db.job_readiness.update_one(
