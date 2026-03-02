@@ -84,3 +84,7 @@ project.zip
 *.env
 *.env.*
 part_aa
+-e 
+# Environment files
+*.env
+*.env.*
