@@ -79,3 +79,8 @@ agenthub/agents/youtube/db
 # Mobile development
 android-sdk/ part_aa
 project.zip
+-e 
+# Environment files
+*.env
+*.env.*
+part_aa
